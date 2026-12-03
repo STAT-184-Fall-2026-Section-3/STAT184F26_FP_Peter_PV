@@ -9,7 +9,22 @@ RawStatsData <- read_html(x = "https://www.mlb.com/stats/team/runs") %>%
   html_table()
 
 # Clean Stats Data (Still needs a lot of cleaning)
-StatsData <- RawStatsData[[1]]
+StatsData <- RawStatsData[[1]] %>%
+  rename( # Renaming columns for easier analysis
+    Team = TEAMTEAM,
+    Hits = HH,
+    HR = HRHR,
+    SO = SOSO,
+    SB = SBSB,
+    AVG = AVGAVG
+  ) %>% 
+  select( # Selecting columns
+    Team, Hits, HR, SO, SB, AVG
+  ) %>%
+  mutate( # Removing numbers from team names
+  Team = gsub("[0-9]", "", Team)
+  ) %>% # Arranging alphabetically for easier joining
+  arrange(Team)
 
 ### MLB Standings Data
 
@@ -50,3 +65,9 @@ SalaryData <- RawSalaryData[[9]] %>%
   mutate( # Removing extra characters for later analysis
     Payroll_Mil = parse_number(Payroll_Mil)
   )
+
+### MLB Team Names CSV
+
+# Reading CSV
+TeamNames <- read.csv("./Data/TeamNames.csv") %>%
+  arrange(Team) # Arranging alphabetically for easier joining
