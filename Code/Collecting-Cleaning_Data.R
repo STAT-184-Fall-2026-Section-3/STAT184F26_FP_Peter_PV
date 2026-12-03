@@ -8,10 +8,10 @@ RawStatsData <- read_html(x = "https://www.mlb.com/stats/team/runs") %>%
   html_elements(css = "table") %>% 
   html_table()
 
-# Clean Stats Data (Still needs a lot of cleaning)
+# Clean Stats Data
 StatsData <- RawStatsData[[1]] %>%
   rename( # Renaming columns for easier analysis
-    Team = TEAMTEAM,
+    Team_Nickname = TEAMTEAM,
     Hits = HH,
     HR = HRHR,
     SO = SOSO,
@@ -19,12 +19,12 @@ StatsData <- RawStatsData[[1]] %>%
     AVG = AVGAVG
   ) %>% 
   select( # Selecting columns
-    Team, Hits, HR, SO, SB, AVG
+    Team_Nickname, Hits, HR, SO, SB, AVG
   ) %>%
   mutate( # Removing numbers from team names
-  Team = gsub("[0-9]", "", Team)
+  Team_Nickname = gsub("[0-9]", "", Team_Nickname)
   ) %>% # Arranging alphabetically for easier joining
-  arrange(Team)
+  arrange(Team_Nickname)
 
 ### MLB Standings Data
 
@@ -39,7 +39,9 @@ StandingsData <- RawStandingsData[[1]] %>%
     TEAM, W, L, PCT, RS, RA
   ) %>%
   rename( # Rename Team column
-    Team = TEAM
+    Team = TEAM,
+    Win = W,
+    Loss = L
   ) %>%
   mutate( # Removing extra zyw's from team names
     Team = sub("[zyw]$", "", Team)
@@ -71,3 +73,19 @@ SalaryData <- RawSalaryData[[9]] %>%
 # Reading CSV
 TeamNames <- read.csv("./Data/TeamNames.csv") %>%
   arrange(Team) # Arranging alphabetically for easier joining
+
+### Joining DataFrames
+
+MLBComplete <- TeamNames %>%
+  left_join( # Join TeamNames and SalaryData
+    y = SalaryData,
+    by = "Team_abv"
+  ) %>%
+  left_join( # Join with StandingsData
+    y = StandingsData,
+    by = "Team"
+  ) %>%
+  bind_cols( # Bind with StatsData due to corrupt Team_Nickname col
+    StatsData
+  ) %>% # Remove Team_Nickname col
+  select(-"Team_Nickname")
