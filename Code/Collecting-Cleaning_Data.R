@@ -1,6 +1,8 @@
 library(tidyverse)
 library(rvest)
 
+### Using BOAST styling guide
+
 ### MLB Stat Data
 
 # Collect Stats Data
@@ -43,7 +45,10 @@ StandingsData <- RawStandingsData[[1]] %>%
     Win = W,
     Loss = L
   ) %>%
-  mutate( # Removing extra zyw's from team names
+  mutate( 
+    # Calculating Run Differential
+    RD = RS - RA,
+    # Removing extra zyw's from team names
     Team = sub("[zyw]$", "", Team)
   )
 
@@ -76,6 +81,7 @@ TeamNames <- read.csv("./Data/TeamNames.csv") %>%
 
 ### Joining DataFrames
 
+# Creating Complete df
 MLBComplete <- TeamNames %>%
   left_join( # Join TeamNames and SalaryData
     y = SalaryData,
