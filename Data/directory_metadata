@@ -1,2 +1,6 @@
 TeamNames.csv: A table connecting complete MLB names with abreviated one.
 Ex, Pittsburgh Pirates - PIT
+
+Payrolls.csv: Manually entered data from "https://www.spotrac.com/mlb/payroll/_/year/2026"
+
+MLBComplete: Complete data frame from Collecting-Cleaning_Data.R

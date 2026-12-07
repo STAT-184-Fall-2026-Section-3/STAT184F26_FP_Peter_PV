@@ -55,23 +55,8 @@ StandingsData <- RawStandingsData[[1]] %>%
 ### MLB Salary Data
 
 # Collect Salary Data
-RawSalaryData <- read_html(x = "https://www.fangraphs.com/roster-resource/breakdowns/payroll?season=2026") %>%
-  html_elements(css = "table") %>% 
-  html_table()
+SalaryData <- read.csv("./Data/Payrolls.csv")
 
-# Clean Salary Data
-SalaryData <- RawSalaryData[[9]] %>%
-  select( # Select Appropriate Columns
-    Team, "Rank Payroll", "2026 Payroll Proj"
-  ) %>%
-  rename( # Rename Columns for easier coding
-    Team_abv = Team,
-    Rank = "Rank Payroll",
-    Payroll_Mil = "2026 Payroll Proj"
-  ) %>%
-  mutate( # Removing extra characters for later analysis
-    Payroll_Mil = parse_number(Payroll_Mil)
-  )
 
 ### MLB Team Names CSV
 
@@ -95,3 +80,6 @@ MLBComplete <- TeamNames %>%
     StatsData
   ) %>% # Remove Team_Nickname col
   select(-"Team_Nickname")
+
+# Saving MLBComplete to Data folder
+write.csv(MLBComplete, file = "/Data/MLBComplete.csv")
