@@ -95,3 +95,18 @@ MLBComplete <- TeamNames %>%
     StatsData
   ) %>% # Remove Team_Nickname col
   select(-"Team_Nickname")
+
+
+### Graphs and Representation 
+
+ggplot(data = MLBComplete,
+       aes(x = Payroll_Mil, y = Win)) +
+  geom_point(color = blue ,size = 3) +
+  geom_smooth(method = "lm", color = red ) +
+  labs(
+    title = "Relationship Between MLB Payroll and Wins",
+    x = "Team Payroll (Millions of Dollars)",
+    y = "Total Wins"
+  ) +
+  theme_minimal()
+
