@@ -152,5 +152,4 @@ ggplot(
     x = "Payroll GroupS",
     y = "Win Percentage"
   ) +
-  theme_minimal() +
-  theme(legend.position = "none")
+  theme_minimal()
