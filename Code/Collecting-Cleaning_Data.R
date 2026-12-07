@@ -96,17 +96,61 @@ MLBComplete <- TeamNames %>%
   ) %>% # Remove Team_Nickname col
   select(-"Team_Nickname")
 
+#MAking data for analysis 
+
+# Converting all the columns to a numeric values
+MLBComplete <- MLBComplete %>%
+  mutate(
+    across(
+      c(Win, Loss, RS, RA, RD, Hits, HR, SO, SB, AVG),
+      as.numeric
+    )
+  ) %>%
+  mutate(
+    # Calculating winning percen
+    Win_Percentage = Win / (Win + Loss) * 100,
+    
+    # Looking at the effieceny
+    Cost_Per_Win = Payroll_Mil / Win,
+    Wins_Per_Mil = Win / Payroll_Mil,
+    
+    # Dividing teams into three payroll groups
+    Payroll_Group = ntile(Payroll_Mil, 3),
+    
+    Payroll_Group = factor(
+      Payroll_Group,
+      levels = c(1, 2, 3),
+      labels = c("Low", "Medium", "High")
+    )
+  )
 
 ### Graphs and Representation 
 
 ggplot(data = MLBComplete,
        aes(x = Payroll_Mil, y = Win)) +
-  geom_point(color = blue ,size = 3) +
-  geom_smooth(method = "lm", color = red ) +
+  geom_point(color = "blue" ,size = 3) +
+  geom_smooth(method = "lm", color = "red" ) +
   labs(
-    title = "Relationship Between MLB Payroll and Wins",
-    x = "Team Payroll (Millions of Dollars)",
+    title = "How Realted are the payroll to the wins",
+    x = "Team Payroll (Millions $)",
     y = "Total Wins"
   ) +
   theme_minimal()
 
+# Creating boxplot
+ggplot(
+  data = MLBComplete,
+  aes(
+    x = Payroll_Group,
+    y = Win_Percentage,
+    fill = Payroll_Group
+  )
+) +
+  geom_boxplot() +
+  labs(
+    title = "The Win Percentage by the payroll group",
+    x = "Payroll GroupS",
+    y = "Win Percentage"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
