@@ -1,5 +1,6 @@
 library(tidyverse)
 library(rvest)
+library(readxl)
 
 # Read MLBComplete
 MLBComplete <- read.csv("./Data/MLBComplete.csv")
@@ -67,3 +68,21 @@ MLB2025 <- TeamNames %>%
   ) %>% # Remove Team_Nickname col
   select(-"Team_Nickname")
 
+### 2025 Payroll Predictions
+
+# Create Predictions
+MLB2025_pred <- MLB2025 %>%
+  mutate(pred = predict(PayrollModel, newdata = MLB2025))
+
+# Read 2025 Payrolls
+Payrolls_2025 <- read_excel("./Data/MLB2025Payroll.xlsx")
+
+# Combine Data Frames
+MLBComplete2025 <- MLB2025_pred %>%
+  left_join(
+    y = Payrolls_2025,
+    by = "Team"
+  ) %>%
+  select(
+    Team, pred, Payroll_2025
+  )
