@@ -128,7 +128,8 @@ ggplot(
     breaks = seq(50000000, 300000000, by = 50000000)
   ) +
   labs(
-    x = "2025 Payroll",
+    title = "Predicted 2025 MLB Payroll vs Real 2025 MLB Payroll",
+    x = "Real 2025 Payroll",
     y = "Predicted 2025 Payroll"
   ) + 
   theme_minimal()
