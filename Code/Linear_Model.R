@@ -1,6 +1,8 @@
 library(tidyverse)
 library(rvest)
 library(readxl)
+library(ggplot2)
+library(scales)
 
 # Read MLBComplete
 MLBComplete <- read.csv("./Data/MLBComplete.csv")
@@ -78,11 +80,55 @@ MLB2025_pred <- MLB2025 %>%
 Payrolls_2025 <- read_excel("./Data/MLB2025Payroll.xlsx")
 
 # Combine Data Frames
-MLBComplete2025 <- MLB2025_pred %>%
+MLBComplete2025 <- MLBComplete %>% 
+  left_join(
+    y = MLB2025_pred,
+    by = "Team"
+  ) %>%
   left_join(
     y = Payrolls_2025,
     by = "Team"
   ) %>%
   select(
-    Team, pred, Payroll_2025
+    Team, Color_hex, pred, Payroll_2025
   )
+
+### Create Graph
+ggplot(
+  data = MLBComplete2025,
+  mapping = aes(
+    x = Payroll_2025,
+    y = pred
+  )
+) + 
+  geom_point(
+    size = 2,
+    aes(color = Color_hex)
+  ) + 
+  geom_smooth(
+    method = "lm", 
+    formula = y ~ x,
+    se = FALSE
+  ) +
+  geom_abline(
+    intercept = 0, 
+    slope = 1, 
+    color = "red", 
+    linetype = "dashed"
+  ) + 
+  scale_color_identity() +
+  scale_x_continuous(
+    labels = label_dollar(scale = 1e-6, suffix = "M"),
+    limits = c(50000000, 400000000),
+    breaks = seq(50000000, 400000000, by = 50000000)
+  ) +
+  scale_y_continuous(
+    labels = label_dollar(scale = 1e-6, suffix = "M"),
+    limits = c(50000000, 300000000),
+    breaks = seq(50000000, 300000000, by = 50000000)
+  ) +
+  labs(
+    x = "2025 Payroll",
+    y = "Predicted 2025 Payroll"
+  ) + 
+  theme_minimal()
