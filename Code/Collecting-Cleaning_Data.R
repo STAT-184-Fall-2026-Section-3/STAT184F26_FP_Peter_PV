@@ -82,4 +82,7 @@ MLBComplete <- TeamNames %>%
   select(-"Team_Nickname")
 
 # Saving MLBComplete to Data folder
-write.csv(MLBComplete, file = "/Data/MLBComplete.csv")
+write.csv(
+  MLBComplete, 
+  file = "./Data/MLBComplete.csv", 
+  row.names = FALSE)

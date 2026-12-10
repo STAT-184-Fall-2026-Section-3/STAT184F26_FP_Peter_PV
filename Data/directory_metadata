@@ -4,3 +4,5 @@ Ex, Pittsburgh Pirates - PIT
 Payrolls.csv: Manually entered data from "https://www.spotrac.com/mlb/payroll/_/year/2026"
 
 MLBComplete: Complete data frame from Collecting-Cleaning_Data.R
+
+MLB2025Payroll.xlsx: Manually entered data from "https://www.spotrac.com/mlb/payroll/_/year/2025"
