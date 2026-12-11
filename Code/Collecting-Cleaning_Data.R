@@ -97,23 +97,22 @@ MLBComplete <- TeamNames %>%
   select(-"Team_Nickname")
 
 
-#Making data for analysis 
+### Making the dataa for the analysis
 
-# Converting all the columns to a numeric values
-MLBComplete <- MLBComplete %>%
+MLBComplete <- read.csv("./Data/MLBComplete.csv") %>%
   mutate(
-    # Looking at the efficiency
-    # CURRENTLY UNUSED VALUES
-    Cost_Per_Win = Payroll_Mil / Win,
-    Wins_Per_Mil = Win / Payroll_Mil,
+    Payroll_Mil = Payroll / 1000000,
+    RD = RS - RA,
     
-    # Dividing teams into three payroll groups
-    Payroll_Group = ntile(Payroll_Mil, 3),
+    Payroll_Group = case_when(
+      Payroll_Mil < 180.2 ~ "Below Floor",
+      Payroll_Mil <= 258.2 ~ "Within Range",
+      Payroll_Mil > 258.2 ~ "Above Cap"
+    ),
     
     Payroll_Group = factor(
       Payroll_Group,
-      levels = c(1, 2, 3),
-      labels = c("Low", "Medium", "High")
+      levels = c("Below Floor", "Within Range", "Above Cap")
     )
   )
 
@@ -122,42 +121,100 @@ MLBComplete <- MLBComplete %>%
 ggplot(
   data = MLBComplete,
   aes(
-    x = Payroll_Mil, 
+    x = Payroll_Mil,
     y = Win
-    )
-  ) +
+  )
+) +
   geom_point(
-    color = "blue",
+    aes(color = Payroll_Group),
     size = 3
-    ) +
+  ) +
   geom_smooth(
-    method = "lm", 
-    color = "red"
-    ) +
+    method = "lm",
+    color = "black"
+  ) +
   labs(
-    title = "How Realted are the payroll to the wins",
-    x = "Team Payroll (Millions $)",
-    y = "Total Wins"
+    title = "Connection Btwn Payroll and Total Wins",
+    x = "Team Payroll",
+    y = "Total Wins",
+    color = "Payroll Group"
   ) +
   theme_minimal()
 
-# Creating boxplot
+
+# Comparing payroll and stolen bases
+
 ggplot(
   data = MLBComplete,
   aes(
-    x = Payroll_Group,
-    y = PCT,
-    fill = Payroll_Group
-    )
+    x = Payroll_Mil,
+    y = SB
+  )
+) +
+  geom_point(
+    aes(color = Payroll_Group),
+    size = 3
   ) +
-  geom_boxplot() +
+  geom_smooth(
+    method = "lm",
+    color = "black"
+  ) +
   labs(
-    title = "The Win Percentage by the payroll group",
-    x = "Payroll Groups",
-    y = "Win Percentage"
+    title = "Connection Btwn Payroll and Stolen Bases",
+    x = "Team Payroll",
+    y = "Stolen Bases",
+    color = "Payroll Group"
   ) +
   theme_minimal()
 
+# Comparing stolen bases and team success
+
+ggplot(
+  data = MLBComplete,
+  aes(
+    x = SB,
+    y = Win
+  )
+) +
+  geom_point(
+    aes(color = Payroll_Group),
+    size = 3
+  ) +
+  geom_smooth(
+    method = "lm",
+    color = "black"
+  ) +
+  labs(
+    title = "Connection Btwn Stolen Bases and Wins",
+    x = "Stolen Bases",
+    y = "Total Wins",
+    color = "Payroll Group"
+  ) +
+  theme_minimal()
+
+#Looking at Run differnetial
+ggplot(
+  data = MLBComplete,
+  aes(
+    x = Payroll_Mil,
+    y = RD
+  )
+) +
+  geom_point(
+    aes(color = Payroll_Group),
+    size = 3
+  ) +
+  geom_smooth(
+    method = "lm",
+    color = "black"
+  ) +
+  labs(
+    title = "Connection Bten Payroll and Run Differential",
+    x = "Team Payroll",
+    y = "Run Differential",
+    color = "Payroll Group"
+  ) +
+  theme_minimal()
 
 #look at stolen bases and
 #look btwn the hard cap of 258.2 mil and 180.2 million salary floor and group them based on that 
