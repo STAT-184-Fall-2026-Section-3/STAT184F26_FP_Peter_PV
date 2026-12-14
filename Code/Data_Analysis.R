@@ -1,19 +1,16 @@
 library(tidyverse)
 library(ggplot2)
+library(scales)
 
 ### Making the data for the analysis
 
 MLBComplete <- read.csv("./Data/MLBComplete.csv") %>%
   mutate(
-    Payroll_Mil = Payroll / 1000000,
-    RD = RS - RA,
-    
     Payroll_Group = case_when(
-      Payroll_Mil < 180.2 ~ "Below Floor",
-      Payroll_Mil <= 258.2 ~ "Within Range",
-      Payroll_Mil > 258.2 ~ "Above Cap"
+      Payroll < 180200000 ~ "Below Floor",
+      Payroll <= 258200000 ~ "Within Range",
+      Payroll > 258200000 ~ "Above Cap"
     ),
-    
     Payroll_Group = factor(
       Payroll_Group,
       levels = c("Below Floor", "Within Range", "Above Cap")
@@ -25,7 +22,7 @@ MLBComplete <- read.csv("./Data/MLBComplete.csv") %>%
 ggplot(
   data = MLBComplete,
   aes(
-    x = Payroll_Mil,
+    x = Payroll,
     y = Win
   )
 ) +
@@ -43,6 +40,10 @@ ggplot(
     y = "Total Wins",
     color = "Payroll Group"
   ) +
+  scale_x_continuous(
+    labels = label_dollar(scale = 1e-6, suffix = "M"),
+    breaks = seq(0, 350000000, by = 50000000)
+  ) +
   theme_minimal()
 
 
@@ -51,7 +52,7 @@ ggplot(
 ggplot(
   data = MLBComplete,
   aes(
-    x = Payroll_Mil,
+    x = Payroll,
     y = SB
   )
 ) +
@@ -68,6 +69,10 @@ ggplot(
     x = "Team Payroll",
     y = "Stolen Bases",
     color = "Payroll Group"
+  ) +
+  scale_x_continuous(
+    labels = label_dollar(scale = 1e-6, suffix = "M"),
+    breaks = seq(0, 350000000, by = 50000000)
   ) +
   theme_minimal()
 
@@ -100,7 +105,7 @@ ggplot(
 ggplot(
   data = MLBComplete,
   aes(
-    x = Payroll_Mil,
+    x = Payroll,
     y = RD
   )
 ) +
@@ -117,6 +122,10 @@ ggplot(
     x = "Team Payroll",
     y = "Run Differential",
     color = "Payroll Group"
+  ) +
+  scale_x_continuous(
+    labels = label_dollar(scale = 1e-6, suffix = "M"),
+    breaks = seq(0, 350000000, by = 50000000)
   ) +
   theme_minimal()
 
