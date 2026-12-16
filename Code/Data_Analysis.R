@@ -20,11 +20,13 @@ ggplot(
     size = 3
   ) +
   geom_smooth(
-    method = "lm",
-    color = "black"
+    method = "lm", 
+    color = "slategray",
+    formula = y ~ x,
+    se = FALSE
   ) +
   labs(
-    title = "Connection Btwn Payroll and Win Percentage",
+    title = "Payroll VS Win Percentage",
     x = "Team Payroll",
     y = "Win Percentage",
     color = "Payroll Group"
@@ -50,11 +52,13 @@ ggplot(
     size = 3
   ) +
   geom_smooth(
-    method = "lm",
-    color = "black"
+    method = "lm", 
+    color = "slategray",
+    formula = y ~ x,
+    se = FALSE
   ) +
   labs(
-    title = "Connection Btwn Payroll and Stolen Bases",
+    title = "Payroll VS Stolen Bases",
     x = "Team Payroll",
     y = "Stolen Bases",
     color = "Payroll Group"
@@ -79,8 +83,10 @@ ggplot(
     size = 3
   ) +
   geom_smooth(
-    method = "lm",
-    color = "black"
+    method = "lm", 
+    color = "slategray",
+    formula = y ~ x,
+    se = FALSE
   ) +
   labs(
     title = "Connection Btwn Stolen Bases and Win Percentage",
@@ -103,11 +109,13 @@ ggplot(
     size = 3
   ) +
   geom_smooth(
-    method = "lm",
-    color = "black"
+    method = "lm", 
+    color = "slategray",
+    formula = y ~ x,
+    se = FALSE
   ) +
   labs(
-    title = "Connection Bten Payroll and Run Differential",
+    title = "Payroll VS Run Differential",
     x = "Team Payroll",
     y = "Run Differential",
     color = "Payroll Group"
