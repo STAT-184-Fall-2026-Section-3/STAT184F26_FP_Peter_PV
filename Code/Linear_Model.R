@@ -3,13 +3,31 @@ library(rvest)
 library(readxl)
 library(ggplot2)
 library(scales)
+library(knitr)
+library(kableExtra)
 
 # Read MLBComplete
 MLBComplete <- read.csv("./Data/MLBComplete.csv")
 
-# Create Linear Model, RD and SB chosen as only two where p-value < .05
+# Create Linear Model, RD and SB
 PayrollModel <- lm(Payroll ~ RD + SB, data = MLBComplete)
-summary(PayrollModel)
+
+
+### Making Model Table
+
+PayrollModelOutput <- summary(PayrollModel)
+dimnames(PayrollModelOutput$coefficients)[[1]] <- c("Intercept", "Run Differential", "Stolen Bases")
+  
+PayrollModelOutput$coefficients %>%
+  kable(
+    caption = "Predicting Payrolls",
+    col.names = c("Coefficient", "Std. Error", "t-value", "p-value"),
+    digits = 4
+  ) %>%
+  kable_styling(
+    bootstrap_options = c("hover", "striped")
+  ) %>%
+  kable_classic()
 
 
 ### Import 2025 Data
@@ -71,6 +89,7 @@ MLB2025 <- TeamNames %>%
   ) %>% # Remove Team_Nickname col
   select(-"Team_Nickname")
 
+
 ### 2025 Payroll Predictions
 
 # Create Predictions
@@ -93,6 +112,7 @@ MLBComplete2025 <- MLBComplete %>%
   select(
     Team, Payroll_Group, pred, Payroll_2025
   )
+
 
 ### Create Graph
 ggplot(
