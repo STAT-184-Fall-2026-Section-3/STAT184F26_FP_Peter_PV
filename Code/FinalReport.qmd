@@ -10,7 +10,23 @@ execute:
 
 ## Quarto
 
+## Introduction:
 
+Major League Baseball (MLB) is agreeably one of the most popular leagues in America and as of now all the MLB has a faced a lockout and its mainly based and driven by the salary cap. A team that has more money can fund/ buy more skilled players, they can improve their overall infrastructure, fund better and specialized coaching and many more. Our main goal is look and understand the relationship between the money MLB teams spend and their regular season performance and look at what results explains the competitive balance.
+
+### Research Questions
+
+When we started off writing our paper we wanted to know can money success in baseball, but how do we know if more money actually translates to success?\
+\
+Hence our main research question is: **How does the team payroll correlate with the regular season winning percentage in the 2026 MLB season?**
+
+To follow that up we have looked into 3 different parts:
+
+- Can we see a difference in the win percentage and run differential for teams under different payroll group?
+
+- Which of the performance stats shows us the most relation to win percentage?
+
+- How well can a simple linear regression using payroll explain the winning percentage?
 
 ```{r codeAppend, ref.label=knitr::all_labels(), echo=TRUE, eval=FALSE}
 ```
