@@ -54,6 +54,7 @@ Since we took data from so many sources we had a lot of options on what we wante
 #| label: Collecting and Cleaning All Data
 library(tidyverse)
 library(rvest)
+library(here)
 
 ### Using BOAST styling guide
 
@@ -107,7 +108,7 @@ StandingsData <- RawStandingsData[[1]] %>%
 ### MLB Salary Data
 
 # Collect Salary Data
-SalaryData <- read.csv("./Data/Payrolls.csv") %>%
+SalaryData <- read.csv(here("Data", "Payrolls.csv")) %>%
   select( # Select Used Columns
     "Team_abv",
     "Payroll"
@@ -117,7 +118,7 @@ SalaryData <- read.csv("./Data/Payrolls.csv") %>%
 ### MLB Team Names CSV
 
 # Reading CSV
-TeamNames <- read.csv("./Data/TeamNames.csv") %>%
+TeamNames <- read.csv(here("Data", "TeamNames.csv")) %>%
   arrange(Team) # Arranging alphabetically for easier joining
 
 ### Joining DataFrames
