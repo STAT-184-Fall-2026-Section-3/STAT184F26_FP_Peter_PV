@@ -28,5 +28,128 @@ To follow that up we have looked into 3 different parts:
 
 - How well can a simple linear regression using payroll explain the winning percentage?
 
+## Data Collection
+
+Almost all of our data was collected directly from the MLB website. More specifically their 2026/2025 regular season [Standings data](https://www.mlb.com/standings/) table and their 2026/2025 regular season [Hitting stats](https://www.mlb.com/stats/team/runs). We also collected every team's 2026/2025 payroll from [Spotrac](https://www.spotrac.com/mlb/payroll/_/year/2026). Lastly we collected the proposed salary cap and proposed salary floor from [Yahoo!Sports](https://sports.yahoo.com/mlb/articles/mlb-owners-set-meet-baseball-205829292.html).
+
+The MLB data is all collected directly from their games. Spotrac collects their data from a variety of sources but are generally considered reliable. Lastly, Yahoo!Sports cited proposed salary numbers that generally correlate with other numbers we saw floating around online. We chose them because as of writing our report they had the most recently published information.
+
+All of this information was used in our analysis of MLB payrolls and success. The 2026 MLB data, Spotrac's salary data, and Yahoo!Sports proposed cap/floor were all used in the creation of one csv file. In our analysis we used one team as a case so even if one player is earning most of a teams payroll we still analyzed the team as a whole.
+
+#### How does our data follow the FAIR principles?
+
+Findable: We kept a list of all our sources and provided them in our metadata file, kept the names for different stats/values consistent, and provided our analysis within a Github repository.
+
+Accessibility: Our Github repository is public allowing others to view and improve upon our analysis. We also provided our original sources so anyone can pull more data from them if they so please. Our main goal was to make our research as accessible as possible.
+
+Interoperable: We kept all of our analysis within R so that anyone with access to R can reproduce our work. We kept our file types as consistent as possible to avoid any conflicts.
+
+Reusable: All of our data sources, code, and analysis has been provided within our Github repository. This way anyone can take our code, data, thoughts and use them to recreate our work.
+
+#### What data will we be using?
+
+Since we took data from so many sources we had a lot of options on what we wanted to analyze. We ended up deciding to us Team Payrolls from Spotrac, Win Percentage and Run Differential from MLB Standings, Stolen Bases from MLB Hitting, and lastly, Proposed Salary Cap/Floor from Yahoo!Sports.
+
+```{r}
+#| label: Collecting and Cleaning All Data
+library(tidyverse)
+library(rvest)
+
+### Using BOAST styling guide
+
+### MLB Stat Data
+
+# Collect Stats Data
+RawStatsData <- read_html(x = "https://www.mlb.com/stats/team/runs") %>%
+  html_elements(css = "table") %>% 
+  html_table()
+
+# Clean Stats Data
+StatsData <- RawStatsData[[1]] %>%
+  rename( # Renaming columns for easier analysis
+    Team_Nickname = TEAMTEAM,
+    SB = SBSB,
+  ) %>% 
+  select( # Selecting columns
+    Team_Nickname, SB
+  ) %>%
+  mutate( # Removing numbers from team names
+  Team_Nickname = gsub("[0-9]", "", Team_Nickname)
+  ) %>% # Arranging alphabetically for easier joining
+  arrange(Team_Nickname)
+
+### MLB Standings Data
+
+# Collect Standings Data
+RawStandingsData <- read_html(x = "https://www.mlb.com/standings/mlb") %>%
+  html_elements(css = "table") %>%
+  html_table()
+
+# Clean Standings Data
+StandingsData <- RawStandingsData[[1]] %>%
+  select( # Select Appropriate Columns
+    TEAM, PCT, RS, RA
+  ) %>%
+  rename( # Rename Team column
+    Team = TEAM
+  ) %>%
+  mutate( 
+    # Calculating Run Differential
+    RD = RS - RA,
+    # Removing extra zyw's from team names
+    Team = sub("[zyw]$", "", Team)
+  ) %>%
+  select( # Remove Unused Columns
+    -"RS",
+    -"RA"
+  )
+
+### MLB Salary Data
+
+# Collect Salary Data
+SalaryData <- read.csv("./Data/Payrolls.csv") %>%
+  select( # Select Used Columns
+    "Team_abv",
+    "Payroll"
+  )
+
+
+### MLB Team Names CSV
+
+# Reading CSV
+TeamNames <- read.csv("./Data/TeamNames.csv") %>%
+  arrange(Team) # Arranging alphabetically for easier joining
+
+### Joining DataFrames
+
+# Creating Complete df
+MLBComplete <- TeamNames %>%
+  left_join( # Join TeamNames and SalaryData
+    y = SalaryData,
+    by = "Team_abv"
+  ) %>%
+  left_join( # Join with StandingsData
+    y = StandingsData,
+    by = "Team"
+  ) %>%
+  bind_cols( # Bind with StatsData due to corrupt Team_Nickname col
+    StatsData
+  ) %>% # Remove Team_Nickname col
+  select(
+    -"Team_Nickname"
+  ) %>% # Added Payroll Groups
+  mutate(
+    Payroll_Group = case_when(
+      Payroll < 180200000 ~ "Below Floor",
+      Payroll <= 258200000 ~ "Within Range",
+      Payroll > 258200000 ~ "Above Cap"
+    ),
+    Payroll_Group = factor(
+      Payroll_Group,
+      levels = c("Below Floor", "Within Range", "Above Cap")
+    )
+  )
+```
+
 ```{r codeAppend, ref.label=knitr::all_labels(), echo=TRUE, eval=FALSE}
 ```
