@@ -151,6 +151,7 @@ ggplot(
   labs(
     title = "Predicted 2025 MLB Payroll VS Real 2025 MLB Payroll",
     x = "Real 2025 Payroll",
-    y = "Predicted 2025 Payroll"
+    y = "Predicted 2025 Payroll",
+    color = "Payroll Group"
   ) + 
   theme_minimal()
