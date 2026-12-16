@@ -2,20 +2,9 @@ library(tidyverse)
 library(ggplot2)
 library(scales)
 
-### Making the data for the analysis
+### Read MLBComplete
 
-MLBComplete <- read.csv("./Data/MLBComplete.csv") %>%
-  mutate(
-    Payroll_Group = case_when(
-      Payroll < 180200000 ~ "Below Floor",
-      Payroll <= 258200000 ~ "Within Range",
-      Payroll > 258200000 ~ "Above Cap"
-    ),
-    Payroll_Group = factor(
-      Payroll_Group,
-      levels = c("Below Floor", "Within Range", "Above Cap")
-    )
-  )
+MLBComplete <- read.csv("./Data/MLBComplete.csv")
 
 ### Graphs and Representation 
 
@@ -23,7 +12,7 @@ ggplot(
   data = MLBComplete,
   aes(
     x = Payroll,
-    y = Win
+    y = PCT
   )
 ) +
   geom_point(
@@ -35,9 +24,9 @@ ggplot(
     color = "black"
   ) +
   labs(
-    title = "Connection Btwn Payroll and Total Wins",
+    title = "Connection Btwn Payroll and Win Percentage",
     x = "Team Payroll",
-    y = "Total Wins",
+    y = "Win Percentage",
     color = "Payroll Group"
   ) +
   scale_x_continuous(
@@ -82,7 +71,7 @@ ggplot(
   data = MLBComplete,
   aes(
     x = SB,
-    y = Win
+    y = PCT
   )
 ) +
   geom_point(
@@ -94,9 +83,9 @@ ggplot(
     color = "black"
   ) +
   labs(
-    title = "Connection Btwn Stolen Bases and Wins",
+    title = "Connection Btwn Stolen Bases and Win Percentage",
     x = "Stolen Bases",
-    y = "Total Wins",
+    y = "Win Percentage",
     color = "Payroll Group"
   ) +
   theme_minimal()

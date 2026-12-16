@@ -14,14 +14,10 @@ RawStatsData <- read_html(x = "https://www.mlb.com/stats/team/runs") %>%
 StatsData <- RawStatsData[[1]] %>%
   rename( # Renaming columns for easier analysis
     Team_Nickname = TEAMTEAM,
-    Hits = HH,
-    HR = HRHR,
-    SO = SOSO,
     SB = SBSB,
-    AVG = AVGAVG
   ) %>% 
   select( # Selecting columns
-    Team_Nickname, Hits, HR, SO, SB, AVG
+    Team_Nickname, SB
   ) %>%
   mutate( # Removing numbers from team names
   Team_Nickname = gsub("[0-9]", "", Team_Nickname)
@@ -38,24 +34,30 @@ RawStandingsData <- read_html(x = "https://www.mlb.com/standings/mlb") %>%
 # Clean Standings Data
 StandingsData <- RawStandingsData[[1]] %>%
   select( # Select Appropriate Columns
-    TEAM, W, L, PCT, RS, RA
+    TEAM, PCT, RS, RA
   ) %>%
   rename( # Rename Team column
-    Team = TEAM,
-    Win = W,
-    Loss = L
+    Team = TEAM
   ) %>%
   mutate( 
     # Calculating Run Differential
     RD = RS - RA,
     # Removing extra zyw's from team names
     Team = sub("[zyw]$", "", Team)
+  ) %>%
+  select( # Remove Unused Columns
+    -"RS",
+    -"RA"
   )
 
 ### MLB Salary Data
 
 # Collect Salary Data
-SalaryData <- read.csv("./Data/Payrolls.csv")
+SalaryData <- read.csv("./Data/Payrolls.csv") %>%
+  select( # Select Used Columns
+    "Team_abv",
+    "Payroll"
+  )
 
 
 ### MLB Team Names CSV
@@ -79,7 +81,20 @@ MLBComplete <- TeamNames %>%
   bind_cols( # Bind with StatsData due to corrupt Team_Nickname col
     StatsData
   ) %>% # Remove Team_Nickname col
-  select(-"Team_Nickname")
+  select(
+    -"Team_Nickname"
+  ) %>% # Added Payroll Groups
+  mutate(
+    Payroll_Group = case_when(
+      Payroll < 180200000 ~ "Below Floor",
+      Payroll <= 258200000 ~ "Within Range",
+      Payroll > 258200000 ~ "Above Cap"
+    ),
+    Payroll_Group = factor(
+      Payroll_Group,
+      levels = c("Below Floor", "Within Range", "Above Cap")
+    )
+  )
 
 # Saving MLBComplete to Data folder
 write.csv(
