@@ -2,20 +2,9 @@ library(tidyverse)
 library(ggplot2)
 library(scales)
 
-### Making the data for the analysis
+### Read MLBComplete
 
-MLBComplete <- read.csv("./Data/MLBComplete.csv") %>%
-  mutate(
-    Payroll_Group = case_when(
-      Payroll < 180200000 ~ "Below Floor",
-      Payroll <= 258200000 ~ "Within Range",
-      Payroll > 258200000 ~ "Above Cap"
-    ),
-    Payroll_Group = factor(
-      Payroll_Group,
-      levels = c("Below Floor", "Within Range", "Above Cap")
-    )
-  )
+MLBComplete <- read.csv("./Data/MLBComplete.csv")
 
 ### Graphs and Representation 
 
@@ -23,7 +12,7 @@ ggplot(
   data = MLBComplete,
   aes(
     x = Payroll,
-    y = Win
+    y = PCT
   )
 ) +
   geom_point(
@@ -31,13 +20,15 @@ ggplot(
     size = 3
   ) +
   geom_smooth(
-    method = "lm",
-    color = "black"
+    method = "lm", 
+    color = "slategray",
+    formula = y ~ x,
+    se = FALSE
   ) +
   labs(
-    title = "Connection Btwn Payroll and Total Wins",
+    title = "Payroll VS Win Percentage",
     x = "Team Payroll",
-    y = "Total Wins",
+    y = "Win Percentage",
     color = "Payroll Group"
   ) +
   scale_x_continuous(
@@ -61,11 +52,13 @@ ggplot(
     size = 3
   ) +
   geom_smooth(
-    method = "lm",
-    color = "black"
+    method = "lm", 
+    color = "slategray",
+    formula = y ~ x,
+    se = FALSE
   ) +
   labs(
-    title = "Connection Btwn Payroll and Stolen Bases",
+    title = "Payroll VS Stolen Bases",
     x = "Team Payroll",
     y = "Stolen Bases",
     color = "Payroll Group"
@@ -82,7 +75,7 @@ ggplot(
   data = MLBComplete,
   aes(
     x = SB,
-    y = Win
+    y = PCT
   )
 ) +
   geom_point(
@@ -90,13 +83,15 @@ ggplot(
     size = 3
   ) +
   geom_smooth(
-    method = "lm",
-    color = "black"
+    method = "lm", 
+    color = "slategray",
+    formula = y ~ x,
+    se = FALSE
   ) +
   labs(
-    title = "Connection Btwn Stolen Bases and Wins",
+    title = "Connection Btwn Stolen Bases and Win Percentage",
     x = "Stolen Bases",
-    y = "Total Wins",
+    y = "Win Percentage",
     color = "Payroll Group"
   ) +
   theme_minimal()
@@ -114,11 +109,13 @@ ggplot(
     size = 3
   ) +
   geom_smooth(
-    method = "lm",
-    color = "black"
+    method = "lm", 
+    color = "slategray",
+    formula = y ~ x,
+    se = FALSE
   ) +
   labs(
-    title = "Connection Bten Payroll and Run Differential",
+    title = "Payroll VS Run Differential",
     x = "Team Payroll",
     y = "Run Differential",
     color = "Payroll Group"

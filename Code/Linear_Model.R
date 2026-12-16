@@ -3,22 +3,41 @@ library(rvest)
 library(readxl)
 library(ggplot2)
 library(scales)
+library(knitr)
+library(kableExtra)
 
 # Read MLBComplete
 MLBComplete <- read.csv("./Data/MLBComplete.csv")
 
-# Create Linear Model, RD and SB chosen as only two where p-value < .05
+# Create Linear Model, RD and SB
 PayrollModel <- lm(Payroll ~ RD + SB, data = MLBComplete)
-summary(PayrollModel)
+
+
+### Making Model Table
+
+PayrollModelOutput <- summary(PayrollModel)
+dimnames(PayrollModelOutput$coefficients)[[1]] <- c("Intercept", "Run Differential", "Stolen Bases")
+  
+PayrollModelOutput$coefficients %>%
+  kable(
+    caption = "Predicting Payrolls",
+    col.names = c("Coefficient", "Std. Error", "t-value", "p-value"),
+    digits = 4
+  ) %>%
+  kable_styling(
+    bootstrap_options = c("hover", "striped")
+  ) %>%
+  kable_classic()
+
 
 ### Import 2025 Data
 
-# Collect Stats Data
+# Collect 2025 Stats Data
 RawStatsData <- read_html(x = "https://www.mlb.com/stats/team/2025") %>%
   html_elements(css = "table") %>% 
   html_table()
 
-# Clean Stats Data
+# Clean 2025 Stats Data
 StatsData <- RawStatsData[[1]] %>%
   rename( # Renaming columns for easier analysis
     Team_Nickname = TEAMTEAM,
@@ -32,12 +51,12 @@ StatsData <- RawStatsData[[1]] %>%
   ) %>% # Arranging alphabetically for easier joining
   arrange(Team_Nickname)
 
-# Collect Standings Data
+# Collect 2025 Standings Data
 RawStandingsData <- read_html(x = "https://www.mlb.com/standings/mlb/2025") %>%
   html_elements(css = "table") %>%
   html_table()
 
-# Clean Standings Data
+# Clean 2025 Standings Data
 StandingsData <- RawStandingsData[[1]] %>%
   select( # Select Appropriate Columns
     TEAM, RS, RA
@@ -70,6 +89,7 @@ MLB2025 <- TeamNames %>%
   ) %>% # Remove Team_Nickname col
   select(-"Team_Nickname")
 
+
 ### 2025 Payroll Predictions
 
 # Create Predictions
@@ -90,8 +110,9 @@ MLBComplete2025 <- MLBComplete %>%
     by = "Team"
   ) %>%
   select(
-    Team, Color_hex, pred, Payroll_2025
+    Team, Payroll_Group, pred, Payroll_2025
   )
+
 
 ### Create Graph
 ggplot(
@@ -103,10 +124,11 @@ ggplot(
 ) + 
   geom_point(
     size = 2,
-    aes(color = Color_hex)
+    aes(color = Payroll_Group)
   ) + 
   geom_smooth(
     method = "lm", 
+    color = "slategray",
     formula = y ~ x,
     se = FALSE
   ) +
@@ -115,8 +137,7 @@ ggplot(
     slope = 1, 
     color = "red", 
     linetype = "dashed"
-  ) + 
-  scale_color_identity() +
+  ) +
   scale_x_continuous(
     labels = label_dollar(scale = 1e-6, suffix = "M"),
     limits = c(50000000, 400000000),
@@ -128,7 +149,7 @@ ggplot(
     breaks = seq(50000000, 300000000, by = 50000000)
   ) +
   labs(
-    title = "Predicted 2025 MLB Payroll vs Real 2025 MLB Payroll",
+    title = "Predicted 2025 MLB Payroll VS Real 2025 MLB Payroll",
     x = "Real 2025 Payroll",
     y = "Predicted 2025 Payroll"
   ) + 
