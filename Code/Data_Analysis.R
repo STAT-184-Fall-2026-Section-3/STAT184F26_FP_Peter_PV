@@ -125,6 +125,3 @@ ggplot(
     breaks = seq(0, 350000000, by = 50000000)
   ) +
   theme_minimal()
-
-#look at stolen bases and
-#look btwn the hard cap of 258.2 mil and 180.2 million salary floor and group them based on that 
