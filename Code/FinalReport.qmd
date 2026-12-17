@@ -6,9 +6,9 @@ editor: visual
 execute:
   echo: false
   output: false
+bibliography: references.bib
+csl: apa7.csl
 ---
-
-## Quarto
 
 ## Introduction:
 
@@ -16,7 +16,7 @@ Major League Baseball (MLB) is agreeably one of the most popular leagues in Amer
 
 ### Research Questions
 
-When we started off writing our paper we wanted to know can money success in baseball, but how do we know if more money actually translates to success?\
+When we started off writing our paper we wanted to know can money buy success in baseball, but how do we know if more money actually translates to success?\
 \
 Hence our main research question is: **How does the team payroll correlate with the regular season winning percentage in the 2026 MLB season?**
 
@@ -30,13 +30,13 @@ To follow that up we have looked into 3 different parts:
 
 ## Data Collection
 
-Almost all of our data was collected directly from the MLB website. More specifically their 2026/2025 regular season [Standings data](https://www.mlb.com/standings/) table and their 2026/2025 regular season [Hitting stats](https://www.mlb.com/stats/team/runs). We also collected every team's 2026/2025 payroll from [Spotrac](https://www.spotrac.com/mlb/payroll/_/year/2026). Lastly we collected the proposed salary cap and proposed salary floor from [Yahoo!Sports](https://sports.yahoo.com/mlb/articles/mlb-owners-set-meet-baseball-205829292.html).
+Almost all of our data was collected directly from the MLB website. More specifically their 2026/2025 regular season Standings[@Standing][@2025Standing] data table and their 2026/2025 regular season Hitting stats[@Stat][@2025Stat]. We also collected every team's 2026/2025 payroll from Spotrac[@Payroll][@2025Payroll]. Lastly we collected the proposed salary cap and proposed salary floor from Yahoo!Sports[@SalaryCap].
 
 The MLB data is all collected directly from their games. Spotrac collects their data from a variety of sources but are generally considered reliable. Lastly, Yahoo!Sports cited proposed salary numbers that generally correlate with other numbers we saw floating around online. We chose them because as of writing our report they had the most recently published information.
 
 All of this information was used in our analysis of MLB payrolls and success. The 2026 MLB data, Spotrac's salary data, and Yahoo!Sports proposed cap/floor were all used in the creation of one csv file. In our analysis we used one team as a case so even if one player is earning most of a teams payroll we still analyzed the team as a whole.
 
-#### How does our data follow the FAIR principles?
+### How does our data follow the FAIR principles?
 
 Findable: We kept a list of all our sources and provided them in our metadata file, kept the names for different stats/values consistent, and provided our analysis within a Github repository.
 
@@ -46,7 +46,7 @@ Interoperable: We kept all of our analysis within R so that anyone with access t
 
 Reusable: All of our data sources, code, and analysis has been provided within our Github repository. This way anyone can take our code, data, thoughts and use them to recreate our work.
 
-#### What data will we be using?
+### What data will we be using?
 
 Since we took data from so many sources we had a lot of options on what we wanted to analyze. We ended up deciding to us Team Payrolls from Spotrac, Win Percentage and Run Differential from MLB Standings, Stolen Bases from MLB Hitting, and lastly, Proposed Salary Cap/Floor from Yahoo!Sports.
 
@@ -55,6 +55,11 @@ Since we took data from so many sources we had a lot of options on what we wante
 library(tidyverse)
 library(rvest)
 library(here)
+library(readxl)
+library(ggplot2)
+library(scales)
+library(knitr)
+library(kableExtra)
 
 ### Using BOAST styling guide
 
@@ -158,9 +163,13 @@ MLBComplete <- TeamNames %>%
 
 We used a scatter plot because it lets us see how the connection between a team’s payroll and winning percentage, and it helps us identify teams that don’t fit the overall pattern (or the line). The line on the plot represents the best fitting line to the data.
 
-It is also helpful to create groups of teams based on payroll to better see teams with payrolls below, within, and above a given range. The way we ended up grouping them was by their suggested recent salary cap, with the MLB's proposed suggested hard salary cap of 258.2 million \$ and the salary floor cap of 180.2 million \$. Teams with the same payroll can have very different winning percentages. Therefore, other factors besides a team’s payroll affect their success.
+It is also helpful to create groups of teams based on payroll to better see teams with payrolls below, within, and above a given range. The way we ended up grouping them was by their suggested recent salary cap, with the MLB's proposed suggested hard salary cap of 258.2 million \$ and the salary floor cap of 180.2 million \$[@SalaryCap]. Teams with the same payroll can have very different winning percentages. Therefore, other factors besides a team’s payroll affect their success.
 
 ```{r}
+#| label: fig-PayvsPCT
+#| output: true
+#| fig-cap: "Payroll vs Win Percentage"
+
 ggplot(
   data = MLBComplete,
   aes(
@@ -191,15 +200,18 @@ ggplot(
   theme_minimal()
 ```
 
-There is a positive correlation between a team's payroll and their winning percentage. Some teams with lower payrolls had better records than some teams with higher payrolls. Increasing a team's payroll does not assure they will be more successful.
+There is a positive correlation between a team's payroll and their winning percentage[@fig-PayvsPCT]. Some teams with lower payrolls had better records than some teams with higher payrolls. Increasing a team's payroll does not assure they will be more successful.
 
 ### The Relationship Between Payroll and Stolen Bases
 
 After looking at some teams payrolls to see if there was any relationship to that team's winning percentage, we decided to look at other stats of the game to see if they were influenced by a team's payroll. One of the stats we looked at was stolen bases.
 
-Of the many ways a team can increase their chances of scoring runs, stealing bases doesn't require as much offensive talent they just need to be fast. Like we did for the other example, we created a scatter plot to show the relationship between the two variables of interest. Once again, we used the same three payroll levels to see if teams with higher payrolls stole more bases.
+Of the many ways a team can increase their chances of scoring runs, stealing bases doesn't require as much offensive talent they just need to be fast. Like we did for the other example, we created a scatter plot to show the relationship between the two variables of interest[@fig-payvsSB]. Once again, we used the same three payroll levels to see if teams with higher payrolls stole more bases.
 
 ```{r}
+#| label: fig-payvsSB
+#| output: true
+#| fig-cap: "Payroll vs Stolen Bases"
 
 ggplot(
   data = MLBComplete,
@@ -240,9 +252,13 @@ This might mean that some teams implement different offensive tactics, regardles
 
 After looking at the relationship between stolen bases and payroll. We wanted to look at if there was any relationship between a team’s winning percentage and the number of bases they stole. If some lower payroll teams were stealing more bases, maybe that was helping them win more games.
 
-We created another scatter plot using stolen bases as the independent variable, and again, included the 3 payroll groups on the plot.
+We created another scatter plot using stolen bases as the independent variable, and again, included the 3 payroll groups on the plot[@fig-SBvsPCT].
 
 ```{r}
+#| label: fig-SBvsPCT
+#| output: true
+#| fig-cap: "Stolen Bases vs Win Percentage"
+
 ggplot(
   data = MLBComplete,
   aes(
@@ -269,7 +285,7 @@ ggplot(
   theme_minimal()
 ```
 
-It looks like, in general, the more bases a team steals the higher their winning percentage is aka the correlation is postive. Once again, the points are widely scattered about the line of best fit, so the relationship is weak.
+It looks like, in general, the more bases a team steals the higher their winning percentage is aka the correlation is positive. Once again, the points are widely scattered about the line of best fit, so the relationship is weak.
 
 Some teams steal a lot of bases and have a low winning percentage, and some teams steal very few bases and have a high winning percentage. Obviously, there are many other factors besides stolen bases that affect a team’s success.
 
@@ -281,9 +297,13 @@ Out of all the ways we can tell how successful is a team, we believe winning per
 
 Run differential is the difference between the number of runs a team scores and the number of runs it allows. A positive run differential indicates a team has scored more runs than it has allowed.
 
-Using a scatter plot, we compared teams’ payrolls to their run differentials.
+Using a scatter plot, we compared teams’ payrolls to their run differentials[@fig-PayvsRD].
 
 ```{r}
+#| label: fig-PayvsRD
+#| output: true
+#| fig-cap: "Payroll vs Run Differential"
+
 ggplot(
   data = MLBComplete,
   aes(
@@ -323,18 +343,208 @@ Based on the two graphs, it is clear that increasing a team’s payroll, on aver
 
 ### Teams and Their Pay Groups
 
-At first, we broke the team based on the overall money spent and then took the average of all then put them in 3 categories then we thought it would be nice to break them based on the suggested caps. So, we created a bar chart to show this information.
+At first, we broke the team based on the overall money spent and then took the average of all then put them in 3 categories then we thought it would be nice to break them based on the suggested caps. So, we created a bar chart to show this information[@fig-PaybyGroup].
 
 Out of the all the visualizations options, we thought that a bar chart would be easiest to interpret to see how many teams are in each payroll group and how they are spread apart
 
-```         
+```{r}
+#| label: fig-PaybyGroup
+#| output: true
+#| fig-cap: "Payroll by Group"
+
+ggplot(
+  data = MLBComplete,
+  aes(
+    x = fct_reorder(Payroll_Group, Payroll)
+    )
+  ) + 
+  geom_bar(
+    aes(
+      fill = Payroll_Group
+    )
+  ) + 
+  guides(
+    fill = "none"
+  ) + 
+  labs(
+    title = "Teams by Payroll Group",
+    x = "Payroll Group",
+    y = "Number of Teams"
+  ) +
+  theme_minimal()
 ```
 
-From the chart, we can see more teams about 15 teams have payrolls below the salary floor, a decent amount about 9 teams have payrolls within the range, and few around 6 teams have payrolls above the salary cap. Half of the teams in our sample have payrolls below the proposed salary floor, and only 20% have payrolls above the proposed cap.
+From the chart, we can see more teams 15 teams have payrolls below the salary floor, a decent amount 9 teams have payrolls within the range, and few 6 teams have payrolls above the salary cap. Half of the teams in our sample have payrolls below the proposed salary floor, and only 20% have payrolls above the proposed cap.
 
 Its also interesting to see the how all the teams are spread out based on their payrolls. If the payroll caps that were proposed actually took place then we would have 21 of the 30 teams would have payrolls outside the allowed range, based on the payrolls in our sample.
 
-### Conclusion
+## Linear Model
+
+One of our research questions was how well can a linear regression model predict a teams payroll. Using the wide variety of stats we have collected from the MLB website we tried to predict a teams payroll. After a bit of exploratory analysis we concluded that Run Differential and Stolen Bases likely are the best predictors of a teams payroll. After a plugging both of them into a linear regression model we saw that both had a statistically significant P-value. (@tbl-lm)
+
+```{r}
+#| label: tbl-lm
+#| output: true
+#| html-table-processing: none
+#| tbl-cap: "Linear Model Summary"
+
+# Create Linear Model, RD and SB
+PayrollModel <- lm(Payroll ~ RD + SB, data = MLBComplete)
+
+### Making Model Table
+PayrollModelOutput <- summary(PayrollModel)
+dimnames(PayrollModelOutput$coefficients)[[1]] <- c("Intercept", "Run Differential", "Stolen Bases")
+
+PayrollModelOutput$coefficients %>%
+  kable(
+    caption = "Predicting Payrolls",
+    col.names = c("Coefficient", "Std. Error", "t-value", "p-value"),
+    digits = 4
+  )
+```
+
+```{r}
+#| label: Import 2025 MLB/Salary Data
+### Import 2025 Data
+
+# Collect 2025 Stats Data
+RawStatsData <- read_html(x = "https://www.mlb.com/stats/team/2025") %>%
+  html_elements(css = "table") %>% 
+  html_table()
+
+# Clean 2025 Stats Data
+StatsData <- RawStatsData[[1]] %>%
+  rename( # Renaming columns for easier analysis
+    Team_Nickname = TEAMTEAM,
+    SB = SBSB
+  ) %>% 
+  select( # Selecting columns
+    Team_Nickname, SB
+  ) %>%
+  mutate( # Removing numbers from team names
+    Team_Nickname = gsub("[0-9]", "", Team_Nickname)
+  ) %>% # Arranging alphabetically for easier joining
+  arrange(Team_Nickname)
+
+# Collect 2025 Standings Data
+RawStandingsData <- read_html(x = "https://www.mlb.com/standings/mlb/2025") %>%
+  html_elements(css = "table") %>%
+  html_table()
+
+# Clean 2025 Standings Data
+StandingsData <- RawStandingsData[[1]] %>%
+  select( # Select Appropriate Columns
+    TEAM, RS, RA
+  ) %>%
+  rename( # Rename Team column
+    Team = TEAM
+  ) %>%
+  mutate( 
+    # Calculating Run Differential
+    RD = RS - RA,
+    # Removing extra zyw's from team names
+    Team = sub("[zyw]$", "", Team)
+  ) %>%
+  select(
+    -"RS", -"RA"
+  )
+
+# Creating Complete df
+MLB2025 <- TeamNames %>%
+  left_join( # Join with StandingsData
+    y = StandingsData,
+    by = "Team"
+  ) %>%
+  bind_cols( # Bind with StatsData due to corrupt Team_Nickname col
+    StatsData
+  ) %>% # Remove Team_Nickname col
+  select(-"Team_Nickname")
+
+
+### 2025 Payroll Predictions
+
+# Create Predictions
+MLB2025_pred <- MLB2025 %>%
+  mutate(pred = predict(PayrollModel, newdata = MLB2025))
+
+# Read 2025 Payrolls
+Payrolls_2025 <- read_excel(here("Data", "MLB2025Payroll.xlsx"))
+
+# Combine Data Frames
+MLBComplete2025 <- MLBComplete %>% 
+  left_join(
+    y = MLB2025_pred,
+    by = "Team"
+  ) %>%
+  left_join(
+    y = Payrolls_2025,
+    by = "Team"
+  ) %>%
+  select(
+    Team, Payroll_Group, pred, Payroll_2025
+  )
+```
+
+After coming to this conclusion we used the 2025 MLB standings and hitting data to try and predict each teams 2025 payroll. While the results were not a perfect prediction there was absolutely a correlation between the two (@fig-2025vspred) . If our predictions were perfect you would see every point on the graph laying directly on the dotted red line. This is not what we see. Some teams were predicted to make double what they actually made and others were predicted to make half of what they made. There were two teams who's predicted payroll was withing a couple thousand dollars. While that seems like a lot we are talking about the lowest paid teams still making over 50 million and a proposed salary floor of 180 million. Our model was trained on 30 teams payrolls and then tested on another 30. I'm quite confident that given more training data over multiple different years instead of just one the model would preform substantially better.
+
+```{r}
+#| label: fig-2025vspred
+#| output: true
+#| fig-cap: "2025 MLB Payroll Predictions"
+
+my_colors <- c(
+  "Below Floor"     = "#00BA38",
+  "Within Range" = "#619CFF",
+  "Above Cap" = "#F8766D"
+)
+
+### Create Graph
+ggplot(
+  data = MLBComplete2025,
+  mapping = aes(
+    x = Payroll_2025,
+    y = pred
+  )
+) + 
+  geom_point(
+    size = 2,
+    aes(color = Payroll_Group)
+  ) + 
+  geom_smooth(
+    method = "lm", 
+    color = "slategray",
+    formula = y ~ x,
+    se = FALSE
+  ) +
+  geom_abline(
+    intercept = 0, 
+    slope = 1, 
+    color = "red", 
+    linetype = "dashed"
+  ) +
+  scale_x_continuous(
+    labels = label_dollar(scale = 1e-6, suffix = "M"),
+    limits = c(50000000, 400000000),
+    breaks = seq(50000000, 400000000, by = 50000000)
+  ) +
+  scale_y_continuous(
+    labels = label_dollar(scale = 1e-6, suffix = "M"),
+    limits = c(50000000, 300000000),
+    breaks = seq(50000000, 300000000, by = 50000000)
+  ) + 
+  scale_color_manual(
+    values = my_colors
+  ) +
+  labs(
+    title = "Predicted 2025 MLB Payroll VS Real 2025 MLB Payroll",
+    x = "Real 2025 Payroll",
+    y = "Predicted 2025 Payroll",
+    Color = ""
+  ) + 
+  theme_minimal()
+```
+
+## Conclusion
 
 When we first started working on the project we wanted to find out to if increasing a team's payroll increases their chances of winning (Does Money buy Success). Out of the results from our analysis, it does appear increasing a team's payroll increases their winning percentage. The correlation being positive, but, is not high enough for us to say increasing a team's payroll 100 precent guarantees they will be more successful. Just in general teams with higher payrolls had higher winning percentages, but there were some lower payroll teams that were also pretty successful.
 
@@ -343,6 +553,8 @@ We looked at other stats than just winning percentage. We found, in general, the
 Using linear regression, we were also able to assess how well various measures of a team's performance predicted their payroll. There are many other factors that influenced a team's success, besides the ones we looked at in our project.
 
 In the end, it may help a team's chances of winning to increase their payroll, but how they spend that money is also important.
+
+## Code Appendix
 
 ```{r codeAppend, ref.label=knitr::all_labels(), echo=TRUE, eval=FALSE}
 ```
