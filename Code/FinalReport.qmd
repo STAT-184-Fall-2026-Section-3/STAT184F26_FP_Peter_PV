@@ -170,30 +170,30 @@ It is also helpful to create groups of teams based on payroll to better see team
 #| output: true
 #| fig-cap: "Payroll vs Win Percentage"
 
-ggplot(
+ggplot( # Create Plot
   data = MLBComplete,
   aes(
     x = Payroll,
     y = PCT
   )
 ) +
-  geom_point(
+  geom_point( # Add Points
     aes(color = Payroll_Group),
     size = 3
   ) +
-  geom_smooth(
+  geom_smooth( # Add lm
     method = "lm", 
     color = "slategray",
     formula = y ~ x,
     se = FALSE
   ) +
-  labs(
+  labs( # Add Labels
     title = "Payroll VS Win Percentage",
     x = "Team Payroll",
     y = "Win Percentage",
     color = "Payroll Group"
   ) +
-  scale_x_continuous(
+  scale_x_continuous( # Fixed the price scale
     labels = label_dollar(scale = 1e-6, suffix = "M"),
     breaks = seq(0, 350000000, by = 50000000)
   ) +
@@ -213,30 +213,30 @@ Of the many ways a team can increase their chances of scoring runs, stealing bas
 #| output: true
 #| fig-cap: "Payroll vs Stolen Bases"
 
-ggplot(
+ggplot( # Create Plot
   data = MLBComplete,
   aes(
     x = Payroll,
     y = SB
   )
 ) +
-  geom_point(
+  geom_point( # Create Points
     aes(color = Payroll_Group),
     size = 3
   ) +
-  geom_smooth(
+  geom_smooth( # Add lm
     method = "lm", 
     color = "slategray",
     formula = y ~ x,
     se = FALSE
   ) +
-  labs(
+  labs( # Add Labels
     title = "Payroll VS Stolen Bases",
     x = "Team Payroll",
     y = "Stolen Bases",
     color = "Payroll Group"
   ) +
-  scale_x_continuous(
+  scale_x_continuous( # Fixed the price scale
     labels = label_dollar(scale = 1e-6, suffix = "M"),
     breaks = seq(0, 350000000, by = 50000000)
   ) +
@@ -259,24 +259,24 @@ We created another scatter plot using stolen bases as the independent variable, 
 #| output: true
 #| fig-cap: "Stolen Bases vs Win Percentage"
 
-ggplot(
+ggplot( # Create Plot
   data = MLBComplete,
   aes(
     x = SB,
     y = PCT
   )
 ) +
-  geom_point(
+  geom_point( # Create Points
     aes(color = Payroll_Group),
     size = 3
   ) +
-  geom_smooth(
+  geom_smooth( # Add lm
     method = "lm", 
     color = "slategray",
     formula = y ~ x,
     se = FALSE
   ) +
-  labs(
+  labs( # Add Labels
     title = "Connection Btwn Stolen Bases and Win Percentage",
     x = "Stolen Bases",
     y = "Win Percentage",
@@ -304,30 +304,30 @@ Using a scatter plot, we compared teams’ payrolls to their run differentials([
 #| output: true
 #| fig-cap: "Payroll vs Run Differential"
 
-ggplot(
+ggplot( # Create Plot
   data = MLBComplete,
   aes(
     x = Payroll,
     y = RD
   )
 ) +
-  geom_point(
+  geom_point( # Create Points
     aes(color = Payroll_Group),
     size = 3
   ) +
-  geom_smooth(
+  geom_smooth( # Add lm
     method = "lm", 
     color = "slategray",
     formula = y ~ x,
     se = FALSE
   ) +
-  labs(
+  labs( # Add labels
     title = "Payroll VS Run Differential",
     x = "Team Payroll",
     y = "Run Differential",
     color = "Payroll Group"
   ) +
-  scale_x_continuous(
+  scale_x_continuous( # Fixed the price scale
     labels = label_dollar(scale = 1e-6, suffix = "M"),
     breaks = seq(0, 350000000, by = 50000000)
   ) +
@@ -352,21 +352,22 @@ Out of the all the visualizations options, we thought that a bar chart would be 
 #| output: true
 #| fig-cap: "Payroll by Group"
 
-ggplot(
+ggplot( # Create Plot
   data = MLBComplete,
   aes(
-    x = fct_reorder(Payroll_Group, Payroll)
+    x = fct_reorder(Payroll_Group, Payroll) 
+    # Fix order so color matches other plots
     )
   ) + 
-  geom_bar(
+  geom_bar( # Create Bar
     aes(
       fill = Payroll_Group
     )
   ) + 
-  guides(
+  guides( # Disable guide
     fill = "none"
   ) + 
-  labs(
+  labs( # Add Labels
     title = "Teams by Payroll Group",
     x = "Payroll Group",
     y = "Number of Teams"
@@ -499,43 +500,43 @@ my_colors <- c(
 )
 
 ### Create Graph
-ggplot(
+ggplot( # Create Plot
   data = MLBComplete2025,
   mapping = aes(
     x = Payroll_2025,
     y = pred
   )
 ) + 
-  geom_point(
+  geom_point( # Add points
     size = 2,
     aes(color = Payroll_Group)
   ) + 
-  geom_smooth(
+  geom_smooth( # Add lm
     method = "lm", 
     color = "slategray",
     formula = y ~ x,
     se = FALSE
   ) +
-  geom_abline(
+  geom_abline( # add ref line
     intercept = 0, 
     slope = 1, 
     color = "red", 
     linetype = "dashed"
   ) +
-  scale_x_continuous(
+  scale_x_continuous( # Fixed the price scale
     labels = label_dollar(scale = 1e-6, suffix = "M"),
     limits = c(50000000, 400000000),
     breaks = seq(50000000, 400000000, by = 50000000)
   ) +
-  scale_y_continuous(
+  scale_y_continuous( # Fixed the price scale
     labels = label_dollar(scale = 1e-6, suffix = "M"),
     limits = c(50000000, 300000000),
     breaks = seq(50000000, 300000000, by = 50000000)
   ) + 
-  scale_color_manual(
+  scale_color_manual( # Fixed Colors
     values = my_colors
   ) +
-  labs(
+  labs( # Add Labels
     title = "Predicted 2025 MLB Payroll VS Real 2025 MLB Payroll",
     x = "Real 2025 Payroll",
     y = "Predicted 2025 Payroll",
