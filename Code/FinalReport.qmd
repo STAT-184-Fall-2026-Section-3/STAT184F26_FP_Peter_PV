@@ -22,11 +22,11 @@ Hence our main research question is: **How does the team payroll correlate with 
 
 To follow that up we have looked into 3 different parts:
 
-- Can we see a difference in the win percentage and run differential for teams under different payroll group?
+- Does payroll increase win percentage?
 
-- Which of the performance stats shows us the most relation to win percentage?
+- What influenced the most by the payroll?
 
-- How well can a simple linear regression using payroll explain the winning percentage?
+- How well can a simple linear regression be used to predict the teams payroll?
 
 ## Data Collection
 
@@ -151,6 +151,198 @@ MLBComplete <- TeamNames %>%
     )
   )
 ```
+
+## Exploratory data analysis
+
+### The Relationship Between Payroll and Winning percentage
+
+We used a scatter plot because it lets us see how the connection between a team’s payroll and winning percentage, and it helps us identify teams that don’t fit the overall pattern (or the line). The line on the plot represents the best fitting line to the data.
+
+It is also helpful to create groups of teams based on payroll to better see teams with payrolls below, within, and above a given range. The way we ended up grouping them was by their suggested recent salary cap, with the MLB's proposed suggested hard salary cap of 258.2 million \$ and the salary floor cap of 180.2 million \$. Teams with the same payroll can have very different winning percentages. Therefore, other factors besides a team’s payroll affect their success.
+
+```{r}
+ggplot(
+  data = MLBComplete,
+  aes(
+    x = Payroll,
+    y = PCT
+  )
+) +
+  geom_point(
+    aes(color = Payroll_Group),
+    size = 3
+  ) +
+  geom_smooth(
+    method = "lm", 
+    color = "slategray",
+    formula = y ~ x,
+    se = FALSE
+  ) +
+  labs(
+    title = "Payroll VS Win Percentage",
+    x = "Team Payroll",
+    y = "Win Percentage",
+    color = "Payroll Group"
+  ) +
+  scale_x_continuous(
+    labels = label_dollar(scale = 1e-6, suffix = "M"),
+    breaks = seq(0, 350000000, by = 50000000)
+  ) +
+  theme_minimal()
+```
+
+There is a positive correlation between a team's payroll and their winning percentage. Some teams with lower payrolls had better records than some teams with higher payrolls. Increasing a team's payroll does not assure they will be more successful.
+
+### The Relationship Between Payroll and Stolen Bases
+
+After looking at some teams payrolls to see if there was any relationship to that team's winning percentage, we decided to look at other stats of the game to see if they were influenced by a team's payroll. One of the stats we looked at was stolen bases.
+
+Of the many ways a team can increase their chances of scoring runs, stealing bases doesn't require as much offensive talent they just need to be fast. Like we did for the other example, we created a scatter plot to show the relationship between the two variables of interest. Once again, we used the same three payroll levels to see if teams with higher payrolls stole more bases.
+
+```{r}
+
+ggplot(
+  data = MLBComplete,
+  aes(
+    x = Payroll,
+    y = SB
+  )
+) +
+  geom_point(
+    aes(color = Payroll_Group),
+    size = 3
+  ) +
+  geom_smooth(
+    method = "lm", 
+    color = "slategray",
+    formula = y ~ x,
+    se = FALSE
+  ) +
+  labs(
+    title = "Payroll VS Stolen Bases",
+    x = "Team Payroll",
+    y = "Stolen Bases",
+    color = "Payroll Group"
+  ) +
+  scale_x_continuous(
+    labels = label_dollar(scale = 1e-6, suffix = "M"),
+    breaks = seq(0, 350000000, by = 50000000)
+  ) +
+  theme_minimal()
+
+```
+
+Based on this, it seems the higher a team's payroll, the fewer bases they steal. The correlation between the payroll and stolen bases has a negative slope. Some teams with payrolls below the proposed salary floor have more stolen bases than some teams with payrolls above the proposed salary cap.
+
+This might mean that some teams implement different offensive tactics, regardless of the amount of money they have to spend on players. From the information available to us, we have no way of knowing why teams use the tactics they do. It is clear from this graph that increasing a team's payroll doesn't improve that team in all areas of the game.
+
+### The Relationship Between Stolen Bases and Winning Percentage
+
+After looking at the relationship between stolen bases and payroll. We wanted to look at if there was any relationship between a team’s winning percentage and the number of bases they stole. If some lower payroll teams were stealing more bases, maybe that was helping them win more games.
+
+We created another scatter plot using stolen bases as the independent variable, and again, included the 3 payroll groups on the plot.
+
+```{r}
+ggplot(
+  data = MLBComplete,
+  aes(
+    x = SB,
+    y = PCT
+  )
+) +
+  geom_point(
+    aes(color = Payroll_Group),
+    size = 3
+  ) +
+  geom_smooth(
+    method = "lm", 
+    color = "slategray",
+    formula = y ~ x,
+    se = FALSE
+  ) +
+  labs(
+    title = "Connection Btwn Stolen Bases and Win Percentage",
+    x = "Stolen Bases",
+    y = "Win Percentage",
+    color = "Payroll Group"
+  ) +
+  theme_minimal()
+```
+
+It looks like, in general, the more bases a team steals the higher their winning percentage is aka the correlation is postive. Once again, the points are widely scattered about the line of best fit, so the relationship is weak.
+
+Some teams steal a lot of bases and have a low winning percentage, and some teams steal very few bases and have a high winning percentage. Obviously, there are many other factors besides stolen bases that affect a team’s success.
+
+Once again, this shows some teams with lower payrolls are able to find other ways to compete with teams that have higher payrolls.
+
+### The Relationship Between Payroll and Run Differential
+
+Out of all the ways we can tell how successful is a team, we believe winning percentage is one of the better ones. We thought there may be other ways that would worth in finding out a team’s performance relative to its opponents. As a result, we looked at the relationship between a team’s payroll and its run differential.
+
+Run differential is the difference between the number of runs a team scores and the number of runs it allows. A positive run differential indicates a team has scored more runs than it has allowed.
+
+Using a scatter plot, we compared teams’ payrolls to their run differentials.
+
+```{r}
+ggplot(
+  data = MLBComplete,
+  aes(
+    x = Payroll,
+    y = RD
+  )
+) +
+  geom_point(
+    aes(color = Payroll_Group),
+    size = 3
+  ) +
+  geom_smooth(
+    method = "lm", 
+    color = "slategray",
+    formula = y ~ x,
+    se = FALSE
+  ) +
+  labs(
+    title = "Payroll VS Run Differential",
+    x = "Team Payroll",
+    y = "Run Differential",
+    color = "Payroll Group"
+  ) +
+  scale_x_continuous(
+    labels = label_dollar(scale = 1e-6, suffix = "M"),
+    breaks = seq(0, 350000000, by = 50000000)
+  ) +
+  theme_minimal()
+
+```
+
+From this plot, we can tell that there is a positive correlation, between a team’s payroll and its run differential. Slightly stronger than the correlation between a team’s payroll and its winning percentage.
+
+In general, teams with higher payrolls have better run differentials. There are, however, some teams with payrolls below the proposed floor that have positive run differentials, and some teams with higher payrolls that have negative run differentials.
+
+Based on the two graphs, it is clear that increasing a team’s payroll, on average, will improve that team’s performance. However, the improvement is not great enough to justify increasing a team’s payroll to make sure that team’s success.
+
+### Teams and Their Pay Groups
+
+At first, we broke the team based on the overall money spent and then took the average of all then put them in 3 categories then we thought it would be nice to break them based on the suggested caps. So, we created a bar chart to show this information.
+
+Out of the all the visualizations options, we thought that a bar chart would be easiest to interpret to see how many teams are in each payroll group and how they are spread apart
+
+```         
+```
+
+From the chart, we can see more teams about 15 teams have payrolls below the salary floor, a decent amount about 9 teams have payrolls within the range, and few around 6 teams have payrolls above the salary cap. Half of the teams in our sample have payrolls below the proposed salary floor, and only 20% have payrolls above the proposed cap.
+
+Its also interesting to see the how all the teams are spread out based on their payrolls. If the payroll caps that were proposed actually took place then we would have 21 of the 30 teams would have payrolls outside the allowed range, based on the payrolls in our sample.
+
+### Conclusion
+
+When we first started working on the project we wanted to find out to if increasing a team's payroll increases their chances of winning (Does Money buy Success). Out of the results from our analysis, it does appear increasing a team's payroll increases their winning percentage. The correlation being positive, but, is not high enough for us to say increasing a team's payroll 100 precent guarantees they will be more successful. Just in general teams with higher payrolls had higher winning percentages, but there were some lower payroll teams that were also pretty successful.
+
+We looked at other stats than just winning percentage. We found, in general, the higher a team's payroll the greater their run differential. It also looked like some lower payroll teams were able to offset, to some aspect, higher payroll teams advantage in other areas of the game.
+
+Using linear regression, we were also able to assess how well various measures of a team's performance predicted their payroll. There are many other factors that influenced a team's success, besides the ones we looked at in our project.
+
+In the end, it may help a team's chances of winning to increase their payroll, but how they spend that money is also important.
 
 ```{r codeAppend, ref.label=knitr::all_labels(), echo=TRUE, eval=FALSE}
 ```
