@@ -169,6 +169,7 @@ It is also helpful to create groups of teams based on payroll to better see team
 #| label: fig-PayvsPCT
 #| output: true
 #| fig-cap: "Payroll vs Win Percentage"
+#| fig-alt: "Scatter plot titled Payroll VS Win Percentage. x-axis labeled Team Payroll. y-axis labeled Win Percentage. Below Floor dots clustered towards the bottom left. Withing Range dots clustered towards the middle. Above Cap dots clustered towards the top right. A gray trend line has a gentle positive slope from bottom left to top right"
 
 ggplot( # Create Plot
   data = MLBComplete,
@@ -212,6 +213,7 @@ Of the many ways a team can increase their chances of scoring runs, stealing bas
 #| label: fig-payvsSB
 #| output: true
 #| fig-cap: "Payroll vs Stolen Bases"
+#| fig-alt: "Scatter plot titled Payroll VS Stolen Bases. x-axis labeled Team Payroll. y-axis labeled Stolen Bases. Below Floor dots clustered towards the top left. Withing Range dots clustered towards the middle. Above Cap dots clustered towards the bottom right. A gray trend line has a semi-gentle negative slope from top left to bottom right"
 
 ggplot( # Create Plot
   data = MLBComplete,
@@ -258,6 +260,7 @@ We created another scatter plot using stolen bases as the independent variable, 
 #| label: fig-SBvsPCT
 #| output: true
 #| fig-cap: "Stolen Bases vs Win Percentage"
+#| fig-alt: "Scatter plot titled Stolen Bases VS Win Percentage. x-axis labeled Stolen Bases. y-axis labeled Win Percentage. Below Floor dots scattered through the bottom right half of the graph. Withing Range dots scattered through the middle of the graph. Above Cap dots scattered around the top left. Each group is scattered throughout each other. A gray trend line has a gentle positive slope from left to right"
 
 ggplot( # Create Plot
   data = MLBComplete,
@@ -303,6 +306,7 @@ Using a scatter plot, we compared teams’ payrolls to their run differentials([
 #| label: fig-PayvsRD
 #| output: true
 #| fig-cap: "Payroll vs Run Differential"
+#| fig-alt: "Scatter plot titled Payroll VS Run Differential. x-axis labeled Team Payroll. y-axis labeled Run Differential. Below Floor dots clustered towards the bottom left. Withing Range dots clustered towards the middle. Above Cap dots clustered towards the top right. A gray trend line has a gentle positive slope from bottom left to top right"
 
 ggplot( # Create Plot
   data = MLBComplete,
@@ -351,6 +355,14 @@ Out of the all the visualizations options, we thought that a bar chart would be 
 #| label: fig-PaybyGroup
 #| output: true
 #| fig-cap: "Payroll by Group"
+#| fig-alt: "Bar graph titled Teams by Payroll Group. x-axis labeled Payroll Group. y-axis labeled Number of Teams. Below floor has 15 teams. Withing Range has 9 teams. Above cap has 6 teams."
+
+my_colors <- c(
+  "Below Floor"     = "#F8766D",
+  "Within Range" = "#00BA38",
+  "Above Cap" = "#619CFF"
+)
+
 
 ggplot( # Create Plot
   data = MLBComplete,
@@ -366,6 +378,9 @@ ggplot( # Create Plot
   ) + 
   guides( # Disable guide
     fill = "none"
+  ) + 
+  scale_color_manual( # Fixed Colors
+    values = my_colors
   ) + 
   labs( # Add Labels
     title = "Teams by Payroll Group",
@@ -492,12 +507,8 @@ After coming to this conclusion we used the 2025 MLB standings and hitting data 
 #| label: fig-2025vspred
 #| output: true
 #| fig-cap: "2025 MLB Payroll Predictions"
+#| fig-alt: "Scatter plot titled Predicted 2025 MLB Payroll VS Real 2025 MLB Payroll. x-axis labeled Real 2025 Payroll. y-axis labeled Predicted 2025 Payroll. Below Floor dots clustered towards the bottom left. Withing Range dots clustered towards the middle. Above Cap dots clustered towards the top right. A gray trend line has a gentle positive slope from bottom left to top right"
 
-my_colors <- c(
-  "Below Floor"     = "#00BA38",
-  "Within Range" = "#619CFF",
-  "Above Cap" = "#F8766D"
-)
 
 ### Create Graph
 ggplot( # Create Plot
@@ -540,7 +551,7 @@ ggplot( # Create Plot
     title = "Predicted 2025 MLB Payroll VS Real 2025 MLB Payroll",
     x = "Real 2025 Payroll",
     y = "Predicted 2025 Payroll",
-    Color = ""
+    Color = "Payroll Group"
   ) + 
   theme_minimal()
 ```
