@@ -277,7 +277,7 @@ ggplot( # Create Plot
     se = FALSE
   ) +
   labs( # Add Labels
-    title = "Connection Btwn Stolen Bases and Win Percentage",
+    title = "Stolen Bases VS Win Percentage",
     x = "Stolen Bases",
     y = "Win Percentage",
     color = "Payroll Group"
