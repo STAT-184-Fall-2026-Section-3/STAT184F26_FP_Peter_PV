@@ -46,7 +46,7 @@ I've provided the project guidelines as a checklist in this README. This means t
     - [x] Figures and Tables should have appropriate captions and appropriately cross-referenced in the body of your report.
     - [x] Your team must produce at least one table that is *not* a display of raw data (no raw data should be present in the body of the report).
     - [x] Your team must produce at least one plot/graph.
-    - [ ] There should be narrative text helping readers to better understand what the visualization helps them to learn about the data and context.
+    - [x] There should be narrative text helping readers to better understand what the visualization helps them to learn about the data and context.
   - [x] Your report should narrative text (beyond explaining tables and figures) that explains the context and helps the reader make sense of what is going on.
   - [ ] __Optional:__ For those who want to challenge themselves further, feel free to include a section on using other statistical methods such as hypothesis testing, regression, ANOVA, or machine learning--see Chapter 18 of the Data Computing eBook.
   - [x]  You should properly cite any work you reference (including data) according to your choice of citation style. I've included files for APA7 and MLA9 as part of this template. If you want to use a different citation style, you will need download the CSL file from the [Zotero Style Respository](https://www.zotero.org/styles/) and include it in your team's repo.
@@ -60,7 +60,7 @@ I've provided the project guidelines as a checklist in this README. This means t
   - __Possible Style Guides:__ There are several different coding Style Guides you can follow; here are a few. [The BOAST Style Guide](https://educationshinyappteam.github.io/Style_Guide/coding.html), [The Tidyverse Style Guide](https://style.tidyverse.org/), [Google's R Style Guide](https://google.github.io/styleguide/Rguide.html)
 - [x] Sign up for your Work-in-Progress Presentation (in-class, Dec. 2nd)
 - [x] Complete your Work-in-Progress Presentation (details below)
-- [ ] Finalize your work and submit your report as a __PDF__ to the appropriate submission portal in Canvas by the deadline.
-  - [ ] As a comment on your submission, include a link to your team's project repo.
+- [x] Finalize your work and submit your report as a __PDF__ to the appropriate submission portal in Canvas by the deadline.
+  - [x] As a comment on your submission, include a link to your team's project repo.
 - [ ] Each team member must complete their own copy of the Self & Peer Evaluations QMD file and upload the rendered file (HTML, PDF, or Word) to the appropriate submission portal in Canvas by the deadline (submission portal will not open until Finals Week).
 
