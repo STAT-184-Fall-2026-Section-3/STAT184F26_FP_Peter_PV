@@ -200,13 +200,13 @@ ggplot(
   theme_minimal()
 ```
 
-There is a positive correlation between a team's payroll and their winning percentage[@fig-PayvsPCT]. Some teams with lower payrolls had better records than some teams with higher payrolls. Increasing a team's payroll does not assure they will be more successful.
+There is a positive correlation between a team's payroll and their winning percentage([@fig-PayvsPCT]). Some teams with lower payrolls had better records than some teams with higher payrolls. Increasing a team's payroll does not assure they will be more successful.
 
 ### The Relationship Between Payroll and Stolen Bases
 
 After looking at some teams payrolls to see if there was any relationship to that team's winning percentage, we decided to look at other stats of the game to see if they were influenced by a team's payroll. One of the stats we looked at was stolen bases.
 
-Of the many ways a team can increase their chances of scoring runs, stealing bases doesn't require as much offensive talent they just need to be fast. Like we did for the other example, we created a scatter plot to show the relationship between the two variables of interest[@fig-payvsSB]. Once again, we used the same three payroll levels to see if teams with higher payrolls stole more bases.
+Of the many ways a team can increase their chances of scoring runs, stealing bases doesn't require as much offensive talent they just need to be fast. Like we did for the other example, we created a scatter plot to show the relationship between the two variables of interest([@fig-payvsSB]). Once again, we used the same three payroll levels to see if teams with higher payrolls stole more bases.
 
 ```{r}
 #| label: fig-payvsSB
@@ -252,7 +252,7 @@ This might mean that some teams implement different offensive tactics, regardles
 
 After looking at the relationship between stolen bases and payroll. We wanted to look at if there was any relationship between a team’s winning percentage and the number of bases they stole. If some lower payroll teams were stealing more bases, maybe that was helping them win more games.
 
-We created another scatter plot using stolen bases as the independent variable, and again, included the 3 payroll groups on the plot[@fig-SBvsPCT].
+We created another scatter plot using stolen bases as the independent variable, and again, included the 3 payroll groups on the plot([@fig-SBvsPCT]).
 
 ```{r}
 #| label: fig-SBvsPCT
@@ -297,7 +297,7 @@ Out of all the ways we can tell how successful is a team, we believe winning per
 
 Run differential is the difference between the number of runs a team scores and the number of runs it allows. A positive run differential indicates a team has scored more runs than it has allowed.
 
-Using a scatter plot, we compared teams’ payrolls to their run differentials[@fig-PayvsRD].
+Using a scatter plot, we compared teams’ payrolls to their run differentials([@fig-PayvsRD]).
 
 ```{r}
 #| label: fig-PayvsRD
@@ -343,7 +343,7 @@ Based on the two graphs, it is clear that increasing a team’s payroll, on aver
 
 ### Teams and Their Pay Groups
 
-At first, we broke the team based on the overall money spent and then took the average of all then put them in 3 categories then we thought it would be nice to break them based on the suggested caps. So, we created a bar chart to show this information[@fig-PaybyGroup].
+At first, we broke the team based on the overall money spent and then took the average of all then put them in 3 categories then we thought it would be nice to break them based on the suggested caps. So, we created a bar chart to show this information([@fig-PaybyGroup]).
 
 Out of the all the visualizations options, we thought that a bar chart would be easiest to interpret to see how many teams are in each payroll group and how they are spread apart
 
